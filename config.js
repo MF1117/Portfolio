@@ -1,7 +1,3 @@
-// =========================================================
-// SITE CONFIG — edit this file to update your portfolio
-// =========================================================
-
 const CONFIG = {
   // Shown everywhere on the page instead of your real name — kept as
   // your Discord username on purpose. If you set a discordId below,
@@ -9,7 +5,7 @@ const CONFIG = {
   // is at the time (so it stays in sync if you ever change it).
   displayName: "snoutlol",
   role: "Developer",
-
+ 
   // --- Background ---
   // Paste an image OR video URL here for a guns.lol-style full-page
   // background — it stays fixed behind everything as you scroll, with a
@@ -24,20 +20,20 @@ const CONFIG = {
   // folder, then point at it with a relative path, e.g.:
   //   bannerUrl: "assets/background.mp4",
   bannerUrl: "assets/banner.mp4",
-
+ 
   // --- Background audio (optional) ---
   // Put your audio file (mp3, ogg, or wav) inside the assets/ folder
   // and point to it here. The toggle button will control both video
   // audio and this background audio together.
   bgAudio: "assets/audio.mp3", // leave empty ("") if you don't want audio
-
+ 
   // Shown in the About panel.
   bio: "I build small, focused tools — right now that's a Discord bot " +
        "that posts a random pic of cheese on a schedule, and a growing " +
        "stack of AWS certifications. I like shipping things that work, " +
        "learning cloud infrastructure, and finding excuses to automate " +
        "things that probably didn't need automating.",
-
+ 
   // --- Age display ---
   // Your real name isn't shown anywhere on this page anymore, which
   // helps — but birthdate is still a placeholder year, not your real
@@ -45,14 +41,14 @@ const CONFIG = {
   // still a combination that makes it easier for a stranger to single
   // you out. The age shown will keep ticking up automatically either way.
   birthDate: "2008-11-09", // <-- placeholder, change if you want
-
+ 
   // --- Contact ---
   // All contact methods render together in one card.
   contacts: [
     { label: "GitHub", value: "github.com/MF1117", url: "https://github.com/MF1117" },
     { label: "Discord", value: "snoutlol", url: "https://discord.gg/abpb2H6U" },
   ],
-
+ 
   // --- Live Discord presence (via Lanyard) ---
   // 1. Discord Settings > Advanced > turn on Developer Mode
   // 2. Right-click your name > Copy User ID
@@ -60,7 +56,7 @@ const CONFIG = {
   //    https://discord.gg/lanyard
   // 4. Paste your ID below.
   discordId: "420592843908841472", // <-- e.g. "123456789012345678"
-
+ 
   // --- Work: projects + certificates, shown together in the slider ---
   // type: "project" or "cert"
   work: [
@@ -87,6 +83,15 @@ const CONFIG = {
     },
     {
       type: "cert",
+      title: "AWS Cloud Practitioner Essentials",
+      description: "Completed AWS Cloud Practitioner Essentials, covering foundational AWS Cloud concepts, core services, security, architecture, pricing, and support, certified by AWS Training & Certification.",
+      tags: ["AWS"],
+      link: "https://mf1117.github.io/certificates/",
+      linkLabel: "View certificate",
+      status: "Earned"
+    },
+    {
+      type: "cert",
       title: "More on the way",
       description: "Currently studying for the next AWS certification.",
       tags: ["AWS"],
@@ -97,3 +102,4 @@ const CONFIG = {
     // Add as many project/cert entries as you want, same shape.
   ]
 };
+ 
