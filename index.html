@@ -4,23 +4,100 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio</title>
+<meta name="theme-color" content="#070D08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var r = document.documentElement, t, se;
+  try { var v = JSON.parse(localStorage.getItem("look") || "{}"); t = v.theme; se = v.season; } catch (e) {}
+  if (t !== "day" && t !== "night") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+  if (["spring", "summer", "autumn", "winter"].indexOf(se) < 0) se = "spring";
+  r.setAttribute("data-theme", t); r.setAttribute("data-season", se);
+  r.classList.add("js");
+})();
+</script>
+<noscript><style>.intro{display:none!important}.reveal{opacity:1!important;transform:none!important}
+</style></noscript>
 </head>
 <body>
 
-<!-- ===== BACKGROUND ===== -->
-<div class="page-bg" id="pageBg">
-  <audio id="bgAudio" loop preload="auto"></audio>
-  <video id="pageBgVideo" autoplay muted loop playsinline></video>
-  <button class="bg-audio-toggle" id="bgAudioToggle" aria-label="Toggle audio" title="Toggle audio">🔇</button>
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="Enter the site">
+  <div class="intro-half left"></div>
+  <div class="intro-half right"></div>
+  <div class="intro-glow"></div>
+  <div class="intro-motes" id="introMotes" aria-hidden="true"></div>
+  <svg class="intro-vines" id="introVines" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="intro-center">
+    <div class="intro-kicker">// welcome</div>
+    <div class="intro-name" id="introName"></div>
+    <div class="intro-status">
+      <div class="intro-loader" id="introLoader">
+        <span class="bar"><i id="introBar"></i></span>
+        <span class="msg" id="introMsg">planting seeds…</span>
+      </div>
+      <div class="intro-hint" id="introHint">click anywhere to enter</div>
+    </div>
+  </div>
+  <div class="intro-flash" id="introFlash"></div>
 </div>
+
+<div class="page-bg" id="pageBg">
+  <div class="fog fog-a"></div>
+  <div class="fog fog-b"></div>
+  <video id="pageBgVideo" autoplay muted loop playsinline></video>
+  <audio id="bgAudio" preload="auto"></audio>
+</div>
+<div class="page-tint" aria-hidden="true"></div>
+
+<svg class="page-vines" id="pageVines" aria-hidden="true" preserveAspectRatio="xMidYMin slice"></svg>
+
+<canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+<div class="player ui" id="player" role="group" aria-label="Music player">
+  <button class="pl-btn sm" id="plPrev" type="button" aria-label="Previous track" hidden></button>
+  <button class="pl-btn pl-play" id="plPlay" type="button" aria-label="Play"></button>
+  <button class="pl-btn sm" id="plNext" type="button" aria-label="Next track" hidden></button>
+  <div class="pl-info">
+    <div class="pl-title" id="plTitleBox"><span id="plTitle"></span></div>
+    <div class="pl-artist" id="plArtist"></div>
+  </div>
+  <div class="pl-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="pl-bar" aria-hidden="true"><i id="plProg"></i></div>
+</div>
+
+<div class="dock ui" id="dock" role="toolbar" aria-label="Look and feel">
+  <button class="dk-btn" id="themeBtn" type="button"></button>
+  <span class="dk-sep"></span>
+  <div class="seasons" role="group" aria-label="Season">
+    <button class="dk-btn season-btn" type="button" data-season="spring"></button>
+    <button class="dk-btn season-btn" type="button" data-season="summer"></button>
+    <button class="dk-btn season-btn" type="button" data-season="autumn"></button>
+    <button class="dk-btn season-btn" type="button" data-season="winter"></button>
+  </div>
+  <span class="dk-sep"></span>
+  <button class="dk-btn" id="termBtn" type="button" aria-label="Open terminal" aria-pressed="false" title="Terminal ( ` )"></button>
+</div>
+
+<section class="term ui" id="term" role="dialog" aria-label="Terminal">
+  <header class="term-bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title" id="termTitle"></span>
+    <button class="term-x" id="termClose" type="button" aria-label="Close terminal">&times;</button>
+  </header>
+  <div class="term-out" id="termOut" aria-live="polite"></div>
+  <div class="term-chips" id="termChips"></div>
+  <form class="term-form" id="termForm" autocomplete="off">
+    <span class="ps1" aria-hidden="true">$</span>
+    <input id="termIn" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Command">
+  </form>
+</section>
 
 <main class="wrap">
 
-  <!-- ===== Hero ===== -->
-  <header class="hero">
+    <header class="hero reveal">
     <div class="hero-content">
       <div class="avatar-wrap">
         <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="">
@@ -43,39 +120,35 @@
     </div>
   </header>
 
-  <!-- ===== About ===== -->
-  <section class="block">
-    <h2 class="heading">About</h2>
+    <section class="block reveal">
+    <h2 class="heading"><svg class="h-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18Z"/><path d="M3 21 14 10" stroke-linecap="round"/></svg>About</h2>
     <div class="panel">
       <p id="bioText"></p>
       <div class="stat-row" id="statRow"></div>
     </div>
   </section>
 
-  <!-- ===== Projects & Certificates ===== -->
-  <section class="block">
-    <h2 class="heading">Projects &amp; Certificates</h2>
-    <div class="slider-outer">
-      <button class="nav-btn prev" id="navPrev" aria-label="Previous">‹</button>
-      <div class="slider" id="slider"></div>
-      <button class="nav-btn next" id="navNext" aria-label="Next">›</button>
-    </div>
-    <div class="dots" id="dots"></div>
+    <section class="block reveal">
+    <h2 class="heading"><svg class="h-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18Z"/><path d="M3 21 14 10" stroke-linecap="round"/></svg>Projects &amp; Certificates</h2>
+    <div class="cards" id="cards"></div>
   </section>
 
-  <!-- ===== Contact ===== -->
-  <section class="block">
-    <h2 class="heading">Contact</h2>
+    <section class="block reveal">
+    <h2 class="heading"><svg class="h-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18Z"/><path d="M3 21 14 10" stroke-linecap="round"/></svg>Contact</h2>
     <div class="panel contact-panel" id="contactPanel"></div>
   </section>
 
-  <footer>
+  <footer class="reveal">
     <span id="footerLine"></span>
   </footer>
 
 </main>
 
 <script src="config.js"></script>
+<script src="fx.js"></script>
 <script src="script.js"></script>
+<script src="look.js"></script>
+<script src="player.js"></script>
+<script src="terminal.js"></script>
 </body>
 </html>
