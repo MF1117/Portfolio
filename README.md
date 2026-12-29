@@ -1,18 +1,20 @@
-# portfolio
+# malakye's portfolio
 
-my personal site, styled like a little desktop. almost everything you'd want to edit is in `config.js`.
+Hey, I'm malakye ([MF1117](https://github.com/MF1117)). I build small tools and I'm working through the AWS cloud stack. I like automating things that probably didn't need automating.
 
-- `assets/` has the music (and where banner.mp4 goes if you want your own wallpaper)
-- `fx.js` vines, petals, fireflies, snow, wind
-- `wall.js` the animated wallpaper (sky, clouds, stars, butterflies)
-- `look.js` day/night + seasons (the choice is saved in the browser)
-- `dock.js` the dock at the bottom
-- `player.js` the music player in the menu bar, add tracks in `config.js`
-- `terminal.js` the little terminal (dock icon or the ` key), reads from `config.js`
-- certificates live in their own repo, see `certificates/`
+**Live site:** https://mf1117.github.io/Portfolio/
 
-adding a certificate: put the pdf + thumbnail in the certificates repo, then add a line to `certificates` in `config.js` (same id as the file name) and bump `certificateCount`.
+## What's on it
 
-## Deploying
+- A little desktop-style page with an animated cherry-tree wallpaper
+- My projects: a Discord cheese bot and two Minecraft mods (Auto Axe Swap, Totem Hover)
+- My 14 AWS certificates
+- Day/night, seasons, wind, lofi music and a fake terminal (type `help`)
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: it checks that every script `index.html` loads exists and parses, that `config.js` is sane (certificate count, track files), then publishes the site to GitHub Pages. Pull requests only run the checks. In the repo settings, Pages > Source has to be set to "GitHub Actions".
+## Updating it
+
+Everything I change lives in `config.js`: my bio, projects, certificates and music. Edit it, commit, push, and the site updates by itself.
+
+## How it deploys
+
+Pushing to `main` runs a GitHub Action. It checks the site for mistakes, and if everything's fine it publishes to GitHub Pages. If something's broken it stops, so the live site stays working.
