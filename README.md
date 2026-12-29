@@ -11,4 +11,3 @@ my personal site, styled like a little desktop. almost everything you'd want to 
 - `terminal.js` the little terminal (dock icon or the ` key), reads from `config.js`
 - certificates live in their own repo, see `certificates/`
 
-adding a certificate: put the pdf + thumbnail in the certificates repo, then add a line to `certificates` in `config.js` (same id as the file name) and bump `certificateCount`.
