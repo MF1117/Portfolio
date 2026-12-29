@@ -1,64 +1,61 @@
 const CONFIG = {
-  // Shown everywhere on the page instead of your real name — kept as
-  // your Discord username on purpose. If you set a discordId below,
-  // this gets overridden live by whatever your actual Discord username
-  // is at the time (so it stays in sync if you ever change it).
-  displayName: "snoutlol",
+  displayName: "malakye",
   role: "Developer",
- 
-  // --- Background ---
-  // Paste an image OR video URL here for a guns.lol-style full-page
-  // background — it stays fixed behind everything as you scroll, with a
-  // dark overlay so text stays readable, and the cards float on top
-  // with a frosted-glass look. Leave blank for a plain dark background.
-  //
-  // Video backgrounds: just point at an .mp4 file (best browser support —
-  // .webm also works, avoid .mov) and it'll autoplay, loop, and stay muted
-  // automatically. Detected by file extension, so no extra config needed.
-  //
-  // Using your own file instead of a web URL? Drop it into the assets/
-  // folder, then point at it with a relative path, e.g.:
-  //   bannerUrl: "assets/background.mp4",
+
+  // set to false to skip the click-to-enter screen
+  intro: true,
+  introHint: "click anywhere to enter",
+
+  // your own wallpaper (mp4/webm/jpg/png). leave it out and you get the built in animated scene
   bannerUrl: "assets/banner.mp4",
- 
-  // --- Background audio (optional) ---
-  // Put your audio file (mp3, ogg, or wav) inside the assets/ folder
-  // and point to it here. The toggle button will control both video
-  // audio and this background audio together.
-  bgAudio: "assets/audio.mp3", // leave empty ("") if you don't want audio
- 
-  // Shown in the About panel.
+  videoSound: false,
+
+  // music player (bottom left). add more tracks and prev/next buttons show up
+  // old track is still in assets/audio.mp3 if you want it back in the list
+  tracks: [
+    { title: "petal drift", artist: "overgrown radio", src: "assets/lofi.mp3" },
+  ],
+  bgVolume: 0.4,
+
   bio: "I build small, focused tools — right now that's a Discord bot " +
        "that posts a random pic of cheese on a schedule, and a growing " +
        "stack of AWS certifications. I like shipping things that work, " +
        "learning cloud infrastructure, and finding excuses to automate " +
        "things that probably didn't need automating.",
- 
-  // --- Age display ---
-  // Your real name isn't shown anywhere on this page anymore, which
-  // helps — but birthdate is still a placeholder year, not your real
-  // one. Exact DOB + a direct way to message you (email, Discord) is
-  // still a combination that makes it easier for a stranger to single
-  // you out. The age shown will keep ticking up automatically either way.
-  birthDate: "2008-11-09", // <-- placeholder, change if you want
- 
-  // --- Contact ---
-  // All contact methods render together in one card.
+
+  birthDate: "2008-11-09",
+
+  // change certificateCount when you add more certs
+  certificatesUrl: "https://mf1117.github.io/certificates/",
+  certificateCount: 14,
+
+  // shown in the certificate list. thumbnails come from certificatesUrl + certs/thumbs/<id>.jpg
+  // (add new ones here too, same id as the pdf name)
+  certificates: [
+    { id: "data-for-saas-season-1", title: "Data for SaaS - Season 1", date: "Aug 2026", tag: "Data & Storage" },
+    { id: "cloud-architect-role-aws", title: "The Cloud Architect Role in the AWS Cloud", date: "Jul 2026", tag: "Architecture" },
+    { id: "well-architected-for-enterprises", title: "Well-Architected For Enterprises", date: "Jul 2026", tag: "Architecture" },
+    { id: "getting-started-devops-on-aws", title: "Getting Started with DevOps on AWS", date: "Jul 2026", tag: "DevOps" },
+    { id: "aws-observability", title: "AWS Observability", date: "Jul 2026", tag: "Monitoring" },
+    { id: "bedrock-agents-mcp-strands", title: "Integrating Amazon Bedrock powered Agents with Model Context Protocol Servers using the Strands Agents SDK", date: "Jul 2026", tag: "AI" },
+    { id: "intro-claude-platform-on-aws", title: "Introduction to Claude Platform on AWS", date: "Jul 2026", tag: "AI" },
+    { id: "amazon-quick-for-it-professionals", title: "Amazon Quick for IT Professionals", date: "Jul 2026", tag: "AI" },
+    { id: "iam-cognito-getting-started", title: "AWS Identity and Access Management - Cognito Getting Started", date: "Jul 2026", tag: "Security" },
+    { id: "amazon-cloudwatch-getting-started", title: "Amazon CloudWatch Getting Started", date: "Jul 2026", tag: "Monitoring" },
+    { id: "deep-dive-amazon-ebs", title: "Deep Dive: Managing and Monitoring Amazon Elastic Block Store (Amazon EBS)", date: "Jul 2026", tag: "Data & Storage" },
+    { id: "rds-sql-server-getting-started", title: "Amazon RDS for SQL Server Getting Started", date: "Jul 2026", tag: "Data & Storage" },
+    { id: "aws-cloud-practitioner-essentials", title: "AWS Cloud Practitioner Essentials", date: "Jul 2026", tag: "Foundations" },
+    { id: "builder-labs-intro-aws-cloud", title: "Builder Labs: Introduction to AWS Cloud", date: "Jun 2026", tag: "Foundations" }
+  ],
+
   contacts: [
     { label: "GitHub", value: "github.com/MF1117", url: "https://github.com/MF1117" },
-    { label: "Discord", value: "snoutlol", url: "https://discord.gg/abpb2H6U" },
+    { label: "Discord", value: "malakye", url: "https://discord.gg/abpb2H6U" },
   ],
- 
-  // --- Live Discord presence (via Lanyard) ---
-  // 1. Discord Settings > Advanced > turn on Developer Mode
-  // 2. Right-click your name > Copy User ID
-  // 3. Join the Lanyard server so it can track your presence:
-  //    https://discord.gg/lanyard
-  // 4. Paste your ID below.
-  discordId: "420592843908841472", // <-- e.g. "123456789012345678"
- 
-  // --- Work: projects + certificates, shown together in the slider ---
-  // type: "project" or "cert"
+
+  // lanyard needs you in https://discord.gg/lanyard
+  discordId: "420592843908841472",
+
   work: [
     {
       type: "project",
@@ -68,38 +65,35 @@ const CONFIG = {
       link: "https://github.com/MF1117/daily-cheese-bot",
       linkLabel: "View repo",
       status: "Active"
-      // Note: this repo is currently private — make it public on GitHub
-      // (Settings > Danger Zone > Change visibility) for the link to
-      // work for visitors.
+      // repo needs to be public or the link won't work for people
+    },
+    {
+      type: "project",
+      title: "Auto Axe Swap",
+      description: "Fabric mod for Minecraft 1.19.2 that swaps to the axe in your hotbar when you hit someone blocking with a shield. Has a Mod Menu config screen.",
+      tags: ["Java", "Fabric", "Minecraft 1.19.2"],
+      link: "https://github.com/MF1117/Auto-Axe-Swap",
+      linkLabel: "View repo",
+      status: "Released"
+    },
+    {
+      type: "project",
+      title: "Totem Hover",
+      description: "Fabric mod for Minecraft 1.21.4. Hover a totem in your inventory and it moves to your offhand first, then swaps into a hotbar slot you choose.",
+      tags: ["Java", "Fabric", "Minecraft 1.21.4"],
+      link: "https://github.com/MF1117/Totem-Hover",
+      linkLabel: "View repo",
+      status: "Released"
     },
     {
       type: "cert",
-      title: "Builder Labs: Introduction to AWS Cloud",
-      description: "Completed practical AWS Builder Labs in cloud fundamentals and architecture, certified by AWS Training & Certification.",
-      tags: ["AWS"],
+      wall: true,
+      title: "Certificate wall",
+      description: "Every AWS certificate I've earned — monitoring, security, databases, DevOps, AI and architecture — with the PDFs to download.",
+      tags: ["AWS", "14 earned"],
       link: "https://mf1117.github.io/certificates/",
-      linkLabel: "View certificate",
-      status: "Earned"
-    },
-    {
-      type: "cert",
-      title: "AWS Cloud Practitioner Essentials",
-      description: "Completed AWS Cloud Practitioner Essentials, covering foundational AWS Cloud concepts, core services, security, architecture, pricing, and support, certified by AWS Training & Certification.",
-      tags: ["AWS"],
-      link: "https://mf1117.github.io/certificates/",
-      linkLabel: "View certificate",
-      status: "Earned"
-    },
-    {
-      type: "cert",
-      title: "More on the way",
-      description: "Currently studying for the next AWS certification.",
-      tags: ["AWS"],
-      link: "",
-      linkLabel: "View certificate",
-      status: "In progress"
+      linkLabel: "Open the certificate wall",
+      status: "Collection"
     }
-    // Add as many project/cert entries as you want, same shape.
   ]
 };
- 
